@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weeden Wanders | Adventure Photography</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(46, 83, 57, 0.3), rgba(255, 247, 241, 0.2)), url('Images/gbbb.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .gradient-overlay {
+            background: linear-gradient(135deg, rgba(255, 247, 241, 0.9) 0%, rgba(255, 247, 241, 0.7) 100%);
+        }
+        .brand-font {
+            font-family: 'Bubblegum Sans', cursive;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #fff7f1;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .social-icon:hover {
+            transform: scale(1.2);
+        }
+        .mobile-menu {
+            transition: all 0.3s ease-in-out;
+            transform-origin: top;
+            overflow: hidden;
+        }
+        
+        .mobile-menu.hidden {
+            opacity: 0;
+            transform: scaleY(0);
+            max-height: 0;
+            visibility: hidden;
+        }
+        
+        .mobile-menu:not(.hidden) {
+            opacity: 1;
+            transform: scaleY(1);
+            max-height: 300px;
+            visibility: visible;
+        }
+        
+        /* Mobile-specific fixes */
+        @media (max-width: 768px) {
+            [data-aos] {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            
+            .hero-bg {
+                background-attachment: scroll;
+            }
+            
+            /* Ensure all sections are visible on mobile */
+            section {
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            /* Fix any hidden content issues */
+            .aos-animate {
+                opacity: 1 !important;
+            }
+        }
+        
+        /* Fallback for when AOS doesn't load */
+        .no-js [data-aos] {
+            opacity: 1;
+            transform: none;
+        }
+        
+        /* Floating animation for images */
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        .floating-animation {
+            animation: floating 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <script>
+        // Remove no-js class if JavaScript is enabled
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js');
+    </script>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#1e3a26] bg-opacity-90 shadow-sm" data-aos="fade-down" data-aos-duration="1000">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center space-x-3">
+                        <img src="Images/logo.jpg" alt="Weeden Wanders Logo" class="w-10 h-10 rounded-full object-cover shadow-lg">
+                        <span class="text-2xl brand-font text-white">Wanderer Media Co.</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-white hover:text-green-400">Home</a>
+                    <a href="#latest-adventures" class="text-white hover:text-green-400">Work</a>
+                    <a href="https://williamsonwanders.substack.com/" class="text-white hover:text-green-400">Blog</a>
+                    <a href="https://wandermedia.my.canva.site/media-kit" class="text-white hover:text-green-400">Media Kit</a>
+                    <a href="#contact" class="text-white hover:text-green-400">Contact</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-white hover:text-green-400 p-2 rounded transition-colors duration-300">
+                        <i data-feather="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="mobile-menu hidden md:hidden bg-[#1e3a26] py-4 px-4 shadow-lg">
+            <div class="flex flex-col items-center space-y-3">
+                <a href="#" class="flex items-center justify-center space-x-2 text-white hover:text-green-400 py-3 px-4 rounded transition-colors duration-300 w-full text-center">
+                    <i data-feather="home" class="w-4 h-4"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#latest-adventures" class="flex items-center justify-center space-x-2 text-white hover:text-green-400 py-3 px-4 rounded transition-colors duration-300 w-full text-center">
+                    <i data-feather="briefcase" class="w-4 h-4"></i>
+                    <span>Work</span>
+                </a>
+                <a href="https://williamsonwanders.substack.com/" class="flex items-center justify-center space-x-2 text-white hover:text-green-400 py-3 px-4 rounded transition-colors duration-300 w-full text-center">
+                    <i data-feather="edit-3" class="w-4 h-4"></i>
+                    <span>Blog</span>
+                </a>
+                <a href="https://wandermedia.my.canva.site/media-kit" class="flex items-center justify-center space-x-2 text-white hover:text-green-400 py-3 px-4 rounded transition-colors duration-300 w-full text-center">
+                    <i data-feather="folder" class="w-4 h-4"></i>
+                    <span>Media Kit</span>
+                </a>
+                <a href="#contact" class="flex items-center justify-center space-x-2 text-white hover:text-green-400 py-3 px-4 rounded transition-colors duration-300 w-full text-center">
+                    <i data-feather="mail" class="w-4 h-4"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center text-center px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto w-full" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-4 brand-font">WILLIAMS WANDERS</h1>
+            <p class="text-lg sm:text-xl md:text-2xl text-white mb-8">Adventure Photographer & Digital Marketing Assistant</p>
+            <a href="#latest-adventures" class="inline-block bg-[#2e5339] hover:bg-[#1e3a26] text-white px-6 sm:px-8 py-3 rounded-full transition duration-300 text-sm sm:text-base">Explore My Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-[#2e5339]" data-aos="fade-up" data-aos-duration="1000">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl sm:text-4xl md:text-6xl font-bold text-center mb-12 sm:mb-16 text-white brand-font" data-aos="fade-up">Hi! I'm Nate!</h2>
+            <div class="flex flex-col md:flex-row gap-8 sm:gap-12 items-center">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <img src="Images/About.jpg" alt="Williamson_wanders" class="rounded-lg shadow-xl w-full h-auto floating-animation">
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <p class="text-xl font-light text-white mb-8 leading-relaxed tracking-wide">Welcome, outdoor enthusiasts and nature lovers!</p>
+                    <p class="text-justify text-lg text-gray-100 mb-6 leading-relaxed font-light italic border-l-4 border-green-400 pl-6">
+                        My love for the outdoors began in the woods behind my childhood home,
+                        where adventures climbing trees and splashing through creeks sparked a
+                        lifelong connection with nature.
+                    </p>
+
+                     <p class="text-justify text-lg text-gray-100 mb-6 leading-relaxed font-light">
+                        Over the years, I've traded backyard explorations for camping under the stars,
+                        hiking rugged trails, and capturing the beauty of wild places through
+                        <span class="text-green-300 font-medium">photography</span>.
+                     </p>
+
+                      <p class="text-justify text-lg text-gray-100 mb-6 leading-relaxed font-light bg-black bg-opacity-30 p-4 rounded-lg border border-green-400 border-opacity-30">
+                        As a former <span class="text-green-300 font-semibold">National Park Service Ranger</span>, I'm passionate about conservation
+                        and helping others experience the joy of the outdoors. This platform is here to
+                        inspire your adventures, with photos, gear recommendations, and practical
+                        tips to make exploring accessible for everyone.
+                      </p>
+
+                    <p class="text-justify text-lg text-white mb-6 leading-relaxed font-medium">
+                        Why <span class="text-green-300 font-bold text-xl">"Williamson Wanders"</span>? It's a nod to my endless curiosity and love for
+                        discovery. I'm excited to have you along for the journey—let's explore together!
+                    </p>
+                    <div class="text-center md:text-left">
+                        <a href="#contact" class="inline-block border-2 border-[white] text-[white] hover:bg-green-700 hover:text-white px-6 py-2 rounded-full transition duration-300">Work with me</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Blog Section -->
+    <section id="latest-adventures" class="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 gradient-overlay" data-aos="fade-up" data-aos-duration="1000">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl sm:text-4xl md:text-6xl font-bold text-center mb-12 sm:mb-16 text-[#2e5339] brand-font" data-aos="fade-up">Latest Adventures</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Blog Card 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-500 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden">
+                        <img src="Images/pastwork.jpg" alt="Blog post" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute -top-3 left-6 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold shadow-lg transform group-hover:scale-105 transition-transform duration-300">
+                            Portfolio
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 mt-2 text-gray-800 group-hover:text-green-600 transition-colors duration-300">My Past Work</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">A glimpse of my photography journey and adventure stories captured through the lens of exploration.</p>
+                        <div class="flex items-center justify-between">
+                            <a href="#portfolio" class="inline-flex items-center text-green-600 font-semibold hover:text-green-700 transition-colors duration-300 group-hover:translate-x-1">
+                                Explore Gallery
+                                <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+                                <div class="w-2 h-2 bg-green-600 rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Blog Card 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-500 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden">
+                        <img src="Images/blog.jpg" alt="Blog post" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute -top-3 left-6 bg-green-400 text-white px-3 py-1 rounded-full text-sm font-semibold shadow-lg transform group-hover:scale-105 transition-transform duration-300">
+                            Blog
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 mt-2 text-gray-800 group-hover:text-green-600 transition-colors duration-300">Check Out My Blog</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">Everything you need to know about my brand, collaborations, and behind-the-scenes adventures.</p>
+                        <div class="flex items-center justify-between">
+                            <a href="https://williamsonwanders.substack.com/" class="inline-flex items-center text-green-600 font-semibold hover:text-green-700 transition-colors duration-300 group-hover:translate-x-1">
+                                Read Stories
+                                <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+                                <div class="w-2 h-2 bg-green-600 rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Blog Card 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-500 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden">
+                        <img src="Images/media.jpg" alt="Blog post" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute -top-3 left-6 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold shadow-lg transform group-hover:scale-105 transition-transform duration-300">
+                            Media Kit
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 mt-2 text-gray-800 group-hover:text-green-600 transition-colors duration-300">My Media Kit</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">Professional photography techniques and tips for capturing waterfalls with that perfect silky effect.</p>
+                        <div class="flex items-center justify-between">
+                            <a href="https://wandermedia.my.canva.site/media-kit" class="inline-flex items-center text-green-600 font-semibold hover:text-green-700 transition-colors duration-300 group-hover:translate-x-1">
+                                View Kit
+                                <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+                                <div class="w-2 h-2 bg-green-600 rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prints Section -->
+    <section class="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-[#2e5339] text-white" data-aos="fade-up" data-aos-duration="1000">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row gap-8 sm:gap-12 items-center">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <div class="relative text-center md:text-left">
+                        <h2 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">
+                            The outdoors, 
+                            <span class="text-green-300 italic font-light relative">
+                                reimagined
+                                <div class="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-green-300 to-transparent rounded-full"></div>
+                            </span>
+                        </h2>
+                        
+                        <div class="relative mb-10">
+                            <p class="text-2xl md:text-3xl font-light italic text-green-100 mb-2 relative z-10">
+                                "Take Adventure With You"
+                            </p>
+                            <div class="absolute -top-2 -left-4 md:block hidden text-6xl text-green-300 opacity-30 font-serif">"</div>
+                            <div class="absolute -bottom-2 -right-4 md:block hidden text-6xl text-green-300 opacity-30 font-serif">"</div>
+                        </div>
+                        
+                        <p class="text-lg leading-relaxed mb-10 text-gray-100 font-light">
+                            High-quality shots from my adventures across 
+                            <span class="text-green-300 font-medium">trails</span>, 
+                            <span class="text-green-300 font-medium">forests</span>, and 
+                            <span class="text-green-300 font-medium">skies</span> — created to inspire your next journey and surround you with the spirit of exploration.
+                        </p>
+                        
+                        <div class="flex items-center justify-center md:justify-start space-x-4">
+                            <a href="#contact" class="group relative inline-flex items-center border-2 border-white text-white hover:bg-white hover:text-[#2e5339] px-8 py-3 rounded-full transition-all duration-500 transform hover:scale-105 hover:shadow-lg">
+                                <span class="relative z-10">Let's Explore Now</span>
+                                <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                                <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 rounded-full transition-opacity duration-300"></div>
+                            </a>
+                            
+                            <div class="flex space-x-2">
+                                <div class="w-3 h-3 bg-green-400 rounded-full animate-bounce"></div>
+                                <div class="w-3 h-3 bg-green-500 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                                <div class="w-3 h-3 bg-green-600 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <img src="Images/reimagined.png" alt="Prints display" class="rounded-lg shadow-xl w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Together Section -->
+    <section id="portfolio" class="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8" data-aos="fade-up" data-aos-duration="1000">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold text-center mb-12 sm:mb-16 text-[#2e5339] brand-font" data-aos="fade-up">Let's Work Together</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Portfolio Image 1 -->
+                <div class="group rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 hover:rotate-1 transition-all duration-500 relative border-4 border-green-200 hover:border-green-400" data-aos="fade-up">
+                    <img src="Images/p1.jpg" alt="Portfolio Image 1" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700 filter group-hover:brightness-110 group-hover:contrast-110">
+                    <div class="absolute inset-0 bg-gradient-to-br from-green-500/30 via-transparent to-green-700/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="absolute top-4 right-4 w-3 h-3 bg-green-400 rounded-full animate-pulse opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-4 left-4 text-white font-bold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-green-600/80 px-2 py-1 rounded">Adventure Work</div>
+                </div>
+                <!-- Portfolio Image 2 -->
+                <div class="group rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 hover:rotate-1 transition-all duration-500 relative border-4 border-green-200 hover:border-green-400" data-aos="fade-up" data-aos-delay="100">
+                    <img src="Images/p2.jpg" alt="Portfolio Image 1" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700 filter group-hover:brightness-110 group-hover:contrast-110">
+                    <div class="absolute inset-0 bg-gradient-to-br from-green-500/30 via-transparent to-green-700/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="absolute top-4 right-4 w-3 h-3 bg-green-400 rounded-full animate-pulse opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-4 left-4 text-white font-bold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-green-600/80 px-2 py-1 rounded">Adventure Work</div>
+                </div>
+                <!-- Portfolio Image 3 -->
+                <div class="group rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 hover:rotate-1 transition-all duration-500 relative border-4 border-green-200 hover:border-green-400" data-aos="fade-up" data-aos-delay="100">
+                    <img src="Images/p3.jpg" alt="Portfolio Image 1" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700 filter group-hover:brightness-110 group-hover:contrast-110">
+                    <div class="absolute inset-0 bg-gradient-to-br from-green-500/30 via-transparent to-green-700/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="absolute top-4 right-4 w-3 h-3 bg-green-400 rounded-full animate-pulse opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-4 left-4 text-white font-bold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-green-600/80 px-2 py-1 rounded">Adventure Work</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-[#f5f5f5]" data-aos="fade-up" data-aos-duration="1000">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl sm:text-4xl md:text-5xl font-bold mb-2 text-[#2e5339] brand-font" data-aos="fade-up">Let's <span class="text-green-600 italic">Connect</span></h2>
+            <div class="w-20 sm:w-24 h-1 bg-gradient-to-r from-green-400 to-green-600 mx-auto mb-6 sm:mb-8 rounded-full" data-aos="fade-up" data-aos-delay="50"></div>
+            <p class="text-lg sm:text-xl mb-6 max-w-2xl mx-auto text-gray-700 leading-relaxed" data-aos="fade-up" data-aos-delay="100">Follow my <span class="text-green-600 font-semibold">adventures</span> and get in touch for collaborations or print inquiries.</p>
+            
+            <!-- Social Media Icons -->
+            <div class="flex flex-wrap justify-center items-center gap-4 sm:gap-6 lg:gap-8 mb-6 p-4 sm:p-6 lg:p-8 border-2 border-green-200 rounded-2xl bg-gradient-to-r from-green-50 to-blue-50 shadow-inner" data-aos="fade-up" data-aos-delay="200">
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=100088161676582" class="group relative bg-white rounded-full p-4 shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300 border-2 border-blue-100 hover:border-blue-400">
+                    <svg class="w-6 h-6 text-blue-600 group-hover:text-blue-700 transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                    <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">Facebook</div>
+                </a>
+                
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/williamson_wanders/" class="group relative bg-white rounded-full p-4 shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300 border-2 border-pink-100 hover:border-pink-400">
+                    <svg class="w-6 h-6 text-pink-600 group-hover:text-pink-700 transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987 6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.323-1.297C4.198 14.895 3.708 13.744 3.708 12.447s.49-2.448 1.418-3.323c.875-.807 2.026-1.297 3.323-1.297s2.448.49 3.323 1.297c.928.875 1.418 2.026 1.418 3.323s-.49 2.448-1.418 3.244c-.875.807-2.026 1.297-3.323 1.297zm7.83-9.781c-.315 0-.595-.122-.807-.315-.21-.21-.315-.49-.315-.807 0-.315.105-.595.315-.807.21-.21.49-.315.807-.315.315 0 .595.105.807.315.21.21.315.49.315.807 0 .315-.105.595-.315.807-.21.193-.49.315-.807.315zm-3.832 9.781c-2.448 0-4.42-1.972-4.42-4.42s1.972-4.42 4.42-4.42 4.42 1.972 4.42 4.42-1.972 4.42-4.42 4.42z"/>
+                    </svg>
+                    <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-pink-600 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">Instagram</div>
+                </a>
+                
+                <!-- Twitter -->
+                <a href="https://x.com/natejwsports" class="group relative bg-white rounded-full p-4 shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300 border-2 border-blue-100 hover:border-blue-400">
+                    <svg class="w-6 h-6 text-blue-500 group-hover:text-blue-600 transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                    </svg>
+                    <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">Twitter</div>
+                </a>
+                
+                <!-- Email -->
+                <a href="mailto:wanderermedia9@gmail.com" class="group relative bg-white rounded-full p-4 shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300 border-2 border-green-100 hover:border-green-400">
+                    <svg class="w-6 h-6 text-green-600 group-hover:text-green-700 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Email Me</div>
+                </a>
+            </div>
+            
+            <!-- Contact Button -->
+            <a href="mailto:wanderermedia9@gmail.com" class="inline-flex items-center bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white px-6 sm:px-8 lg:px-10 py-3 sm:py-4 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl font-semibold text-sm sm:text-base" data-aos="fade-up" data-aos-delay="300">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                Contact Me
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#2e5339] text-white py-8 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-8" data-aos="fade-up" data-aos-duration="1000">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col items-center justify-center text-center space-y-3 sm:space-y-4 md:space-y-6">
+                <div>
+                    <a href="#" class="text-xl sm:text-2xl md:text-3xl brand-font text-white hover:text-green-300 transition-colors duration-300">Wanderer Media Co.</a>
+                </div>
+                <div>
+                    <a href="mailto:wanderermedia9@gmail.com" class="text-base sm:text-lg md:text-xl brand-font text-green-300 hover:text-green-200 transition-colors duration-300 hover:underline break-all">wanderermedia9@gmail.com</a>
+                </div>
+            </div>
+            <div class="mt-4 sm:mt-6 text-center">
+                 <p class="text-gray-300 text-xs sm:text-sm md:text-base px-2">&copy; 2025 Wanderer Media Co. by Williamson_wanders. All rights reserved.</p>
+             </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: false,
+            mirror: true,
+            offset: 100,
+            disable: function() {
+                var maxWidth = 768;
+                return window.innerWidth < maxWidth;
+            }
+        });
+        feather.replace();
+        
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                mobileMenu.classList.toggle('hidden');
+                console.log('Menu toggled, hidden class:', mobileMenu.classList.contains('hidden'));
+            });
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (mobileMenu && menuBtn && !mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
